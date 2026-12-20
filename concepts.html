@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanti Limited — 5 style concepts</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0}
+body{font-family:Inter,-apple-system,'SF Pro Display','Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+section{min-height:100vh;padding:90px 72px 70px;display:flex;flex-direction:column}
+.lbl{display:inline-block;align-self:flex-start;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:7px 14px;border-radius:999px;margin-bottom:26px}
+.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;opacity:.55}
+h1{font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:1.04;letter-spacing:-.035em;font-weight:700;margin:14px 0 18px;max-width:15ch}
+.lede{font-size:1.05rem;line-height:1.6;max-width:52ch;opacity:.7}
+.btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:10px;font-size:.92rem;font-weight:600;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:auto;padding-top:56px}
+.prod{padding:22px;border-radius:16px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.prod:hover{transform:translateY(-5px)}
+.prod img{width:46px;height:46px;border-radius:11px;margin-bottom:14px}
+.prod b{display:block;font-size:1rem;margin-bottom:5px;font-weight:650}
+.prod span{font-size:.84rem;line-height:1.45;opacity:.65;display:block}
+.kw{margin-top:34px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;opacity:.4}
+@media(max-width:900px){section{padding:60px 24px}.row{grid-template-columns:repeat(2,1fr);gap:14px}}
+
+/* ── 01 · PURE LIGHT — Apple-minimal ─────────────────────────── */
+.k1{background:#fff;color:#1d1d1f}
+.k1 .lbl{background:rgba(0,113,227,.08);color:#0071e3}
+.k1 h1{font-weight:650;letter-spacing:-.04em}
+.k1 .accent{color:#0071e3}
+.k1 .lede{color:#6e6e73;opacity:1}
+.k1 .btns .btn{border-radius:999px}
+.k1 .btns .btn.p{background:#0071e3;color:#fff}
+.k1 .btns .btn.p:hover{background:#0077ed;box-shadow:0 10px 24px -12px rgba(0,113,227,.55)}
+.k1 .btns .btn.g{color:#0071e3;border:1px solid #d2d2d7}
+.k1 .row{border-top:1px solid #e8e8ed;padding-top:34px;gap:0}
+.k1 .prod{border-radius:0;padding:6px 26px;border-left:1px solid #e8e8ed}
+.k1 .prod:hover{transform:none;background:#f5f5f7}
+.k1 .prod:first-child{border-left:0;padding-left:0}
+.k1 .prod img{border-radius:12px}
+
+/* ── 02 · LINEAR DARK — premium SaaS ─────────────────────────── */
+.k2{background:#08090a;color:#e7e9ee}
+.k2::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(700px 420px at 78% -8%,rgba(120,80,255,.14),transparent 60%),
+  radial-gradient(600px 400px at 12% 108%,rgba(0,140,255,.10),transparent 60%);pointer-events:none}
+.k2{position:relative;overflow:hidden}
+.k2 .lbl{background:rgba(120,80,255,.12);color:#a78bfa;border:1px solid rgba(167,139,250,.25)}
+.k2 h1{background:linear-gradient(180deg,#fff,#9aa1ad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.k2 .lede{color:#9aa1ad;opacity:1}
+.k2 .btns .btn.p{background:linear-gradient(180deg,#7c5cfc,#6847f0);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 12px 30px -12px rgba(104,71,240,.6)}
+.k2 .btns .btn.g{color:#e7e9ee;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03)}
+.k2 .prod{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.09)}
+.k2 .prod:hover{border-color:rgba(167,139,250,.45);box-shadow:0 20px 50px -24px rgba(104,71,240,.5)}
+.k2 .prod img{border-radius:12px;background:rgba(255,255,255,.06);padding:5px}
+.k2 .prod b{color:#fff}
+
+/* ── 03 · SWISS GRID — bold & structured ─────────────────────── */
+.k3{background:#f7f6f3;color:#111}
+.k3 .lbl{background:#111;color:#fff;border-radius:0}
+.k3 .rule{height:3px;background:#111;margin:6px 0 26px}
+.k3 h1{font-weight:800;letter-spacing:-.045em;text-transform:uppercase;max-width:none}
+.k3 .accent{color:#e30613}
+.k3 .lede{color:#444;opacity:1}
+.k3 .btns .btn{border-radius:0}
+.k3 .btns .btn.p{background:#e30613;color:#fff}
+.k3 .btns .btn.g{border:1px solid #111;color:#111}
+.k3 .row{border-top:3px solid #111;padding-top:26px;gap:0}
+.k3 .prod{padding:10px 24px;border-left:1px solid #d8d6d0;border-radius:0}
+.k3 .prod:hover{background:#fff}
+.k3 .prod:first-child{border-left:0;padding-left:0}
+.k3 .prod i{display:block;font-style:normal;font-size:.7rem;font-weight:700;letter-spacing:.1em;color:#e30613;margin-bottom:10px}
+.k3 .prod img{border-radius:10px}
+.k3 .prod b{font-weight:700}
+.k3 .prod span{color:#555}
+
+/* ── 04 · SOFT EDITORIAL — warm studio ───────────────────────── */
+.k4{background:#faf6ef;color:#23201b}
+.k4 .lbl{background:rgba(194,84,58,.1);color:#c2543a}
+.k4 h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.02em}
+.k4 .accent{color:#c2543a;font-style:italic}
+.k4 .lede{color:#6b655c;opacity:1}
+.k4 .btns .btn.p{background:#23201b;color:#faf6ef}
+.k4 .btns .btn.p:hover{background:#3a352d}
+.k4 .btns .btn.g{border:1px solid #d9d2c5;color:#23201b;background:#fff}
+.k4 .prod{background:#fff;border:1px solid #eee5d6;box-shadow:0 24px 50px -34px rgba(60,50,35,.35);border-radius:18px}
+.k4 .prod:hover{box-shadow:0 30px 60px -30px rgba(60,50,35,.45);border-color:#e2d6c2}
+.k4 .prod img{border-radius:14px}
+
+/* ── 05 · BENTO — keynote tile grid ──────────────────────────── */
+.k5{background:#f4f5f7;color:#0d0f14}
+.k5 .lbl{background:#0d0f14;color:#fff}
+.k5 h1{letter-spacing:-.045em}
+.k5 .bento{margin-top:auto;padding-top:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.k5 .tile{background:#fff;border-radius:22px;padding:26px;border:1px solid #e8eaee;box-shadow:0 2px 6px rgba(15,18,25,.04);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;gap:10px}
+.k5 .tile:hover{transform:translateY(-4px);box-shadow:0 24px 44px -24px rgba(15,18,25,.18)}
+.k5 .tile.wide{grid-column:span 2}
+.k5 .tile img{width:44px;height:44px;border-radius:11px}
+.k5 .tile b{font-size:1rem}
+.k5 .tile span{font-size:.86rem;color:#5c6270;line-height:1.45}
+.k5 .chip{align-self:flex-start;font-size:.68rem;font-weight:600;letter-spacing:.06em;padding:5px 10px;border-radius:999px}
+.k5 .c-blue{background:rgba(0,122,255,.1);color:#0069d9}
+.k5 .c-green{background:rgba(52,199,89,.12);color:#1d9e4a}
+.k5 .c-orange{background:rgba(255,149,0,.12);color:#d97e00}
+.k5 .c-purple{background:rgba(175,82,222,.12);color:#9440bd}
+.k5 .tile .big{font-size:2rem;font-weight:750;letter-spacing:-.03em}
+</style>
+</head>
+<body>
+
+<!-- 01 · PURE LIGHT -->
+<section class="k1">
+  <span class="lbl">01 · Pure Light</span>
+  <span class="eyebrow">Quanti Limited</span>
+  <h1>Software that<br>just <span class="accent">works.</span></h1>
+  <p class="lede">Nine products, two open-weights models, one person. Everything below is live today — no waitlists, no roadmaps.</p>
+  <div class="btns">
+    <a class="btn p" href="software.html">See the software</a>
+    <a class="btn g" href="index.html">About the company</a>
+  </div>
+  <div class="row">
+    <div class="prod"><img src="assets/logos/crystal.png" alt=""><b>Crystal</b><span>Mobile IDE. 51 languages, AI agent.</span></div>
+    <div class="prod"><img src="assets/logos/pagevo.png" alt=""><b>PageVo</b><span>Web studio. Twelve free designs.</span></div>
+    <div class="prod"><img src="assets/logos/chalk.png" alt=""><b>Chalk</b><span>Flashcards that mark your answers.</span></div>
+    <div class="prod"><img src="assets/logos/orbit.png" alt=""><b>Orbit</b><span>Linux GPU machines in one tab.</span></div>
+  </div>
+  <p class="kw">White · Apple-minimal · hairlines · one blue accent</p>
+</section>
+
+<!-- 02 · LINEAR DARK -->
+<section class="k2">
+  <span class="lbl">02 · Linear Dark</span>
+  <span class="eyebrow">Quanti Limited</span>
+  <h1>Everything we've built.<br>All of it live.</h1>
+  <p class="lede">The company behind Quanti AI. Nine shipped products and two open-weights models, built in public by one person.</p>
+  <div class="btns">
+    <a class="btn p" href="software.html">Explore the products</a>
+    <a class="btn g" href="index.html">Read the story</a>
+  </div>
+  <div class="row">
+    <div class="prod"><img src="assets/logos/crystal.png" alt=""><b>Crystal</b><span>Mobile IDE with a built-in AI agent.</span></div>
+    <div class="prod"><img src="assets/logos/pagevo.png" alt=""><b>PageVo</b><span>Web studio for small teams.</span></div>
+    <div class="prod"><img src="assets/logos/explication.svg" alt=""><b>Explication</b><span>Free GCSE English Literature coach.</span></div>
+    <div class="prod"><img src="assets/logos/orbit.png" alt=""><b>Orbit</b><span>Your GPU machines in one tab.</span></div>
+  </div>
+  <p class="kw">Charcoal · gradient glows · glass cards · violet accent</p>
+</section>
+
+<!-- 03 · SWISS GRID -->
+<section class="k3">
+  <div class="rule"></div>
+  <span class="lbl">03 · Swiss Grid</span>
+  <span class="eyebrow">Quanti Limited — Guildford, UK</span>
+  <h1>Nine products.<br><span class="accent">Zero</span> vapourware.</h1>
+  <p class="lede">Every product listed here compiles, runs and ships today. Designed, built and maintained by one person, in public.</p>
+  <div class="btns">
+    <a class="btn p" href="software.html">View the manifest</a>
+    <a class="btn g" href="index.html">Who we are</a>
+  </div>
+  <div class="row">
+    <div class="prod"><i>01</i><img src="assets/logos/crystal.png" alt=""><b>Crystal</b><span>Mobile IDE · 51 languages · iPhone</span></div>
+    <div class="prod"><i>02</i><img src="assets/logos/pagevo.png" alt=""><b>PageVo</b><span>Web studio · builds from £75</span></div>
+    <div class="prod"><i>03</i><img src="assets/logos/quanti-tools.png" alt=""><b>Quanti Tools</b><span>30 Mac tools · one-file Python</span></div>
+    <div class="prod"><i>04</i><img src="assets/logos/overlap.png" alt=""><b>Overlap</b><span>Time-zone planner · browser</span></div>
+  </div>
+  <p class="kw">Off-white · heavy rules · numbered · red accent</p>
+</section>
+
+<!-- 04 · SOFT EDITORIAL -->
+<section class="k4">
+  <span class="lbl">04 · Soft Editorial</span>
+  <span class="eyebrow">Quanti Limited</span>
+  <h1>The studio behind<br><span class="accent">eleven models.</span></h1>
+  <p class="lede">Quanti Limited is the one-person company behind Quanti AI — coding models on Hugging Face, a mobile IDE, study tools and developer utilities, all shipped in public.</p>
+  <div class="btns">
+    <a class="btn p" href="software.html">Browse the work</a>
+    <a class="btn g" href="index.html">Meet the founder</a>
+  </div>
+  <div class="row">
+    <div class="prod"><img src="assets/logos/explication.svg" alt=""><b>Explication</b><span>A quiet GCSE English Literature coach.</span></div>
+    <div class="prod"><img src="assets/logos/chalk.png" alt=""><b>Chalk</b><span>Flashcards that mark your answers.</span></div>
+    <div class="prod"><img src="assets/logos/overlap.png" alt=""><b>Overlap</b><span>The hour that works for everyone.</span></div>
+    <div class="prod"><img src="assets/logos/quanti.png" alt=""><b>Rune 2</b><span>35B open-weights coding model.</span></div>
+  </div>
+  <p class="kw">Warm cream · serif display · soft shadows · terracotta</p>
+</section>
+
+<!-- 05 · BENTO -->
+<section class="k5">
+  <span class="lbl">05 · Bento</span>
+  <span class="eyebrow">Quanti Limited</span>
+  <h1>One company.<br>A shelf of products.</h1>
+  <p class="lede">Everything Quanti Limited ships, on one wall. Open weights, free tools, live products — updated the moment something ships.</p>
+  <div class="btns">
+    <a class="btn p" style="background:#0d0f14;color:#fff" href="software.html">Open the wall</a>
+    <a class="btn g" style="border:1px solid #d9dce1" href="index.html">About</a>
+  </div>
+  <div class="bento">
+    <div class="tile wide"><div style="display:flex;align-items:center;gap:12px"><img src="assets/logos/quanti.png" alt=""><b>Quanti AI — Rune models</b></div><span>Open-weights coding models, trained in full bf16 and published straight to Hugging Face.</span><span class="chip c-green">2 models · live</span></div>
+    <div class="tile"><img src="assets/logos/crystal.png" alt=""><b>Crystal</b><span>Mobile IDE, 51 languages.</span><span class="chip c-blue">iOS</span></div>
+    <div class="tile"><span class="big">30</span><b>Quanti Tools</b><span>One-file Mac tools, no account.</span><span class="chip c-orange">Mac</span></div>
+    <div class="tile"><img src="assets/logos/pagevo.png" alt=""><b>PageVo</b><span>12 free designs, builds from £75.</span><span class="chip c-purple">Studio</span></div>
+    <div class="tile"><img src="assets/logos/overlap.png" alt=""><b>Overlap</b><span>Time zones, one screen.</span><span class="chip c-blue">Free</span></div>
+  </div>
+  <p class="kw">Light grey · rounded tiles · colour-coded chips · keynote feel</p>
+</section>
+
+</body>
+</html>
