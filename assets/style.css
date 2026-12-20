@@ -37,6 +37,9 @@ img{display:block;max-width:100%}
 .skip{position:absolute;left:-9999px;top:0;padding:8px 14px;background:#0a140c;color:var(--green);border:1px solid var(--line);z-index:100}
 .skip:focus{left:8px;top:8px}
 
+/* scroll hold while a command runs its section */
+html.lock{overflow:hidden}
+
 /* ── CRT overlays ─────────────────────────────────────────────── */
 .scanlines{
   position:fixed;inset:0;z-index:6;pointer-events:none;

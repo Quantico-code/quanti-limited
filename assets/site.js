@@ -4,6 +4,9 @@
    - each section is "entered" as a command: the command types itself
      when it scrolls into view, then its output cascades in like a
      terminal printing lines
+   - while a section is "running", scrolling is held so the command and
+     its output are watched, then released for the next one
+   - one command runs at a time (queued), so nothing is pre-typed
    - a scan beam follows the pointer
    No idle loops. Respects prefers-reduced-motion. */
 
@@ -23,6 +26,19 @@
       if (i < text.length) { setTimeout(tick, 16 + Math.random() * 28); }
       else if (done) { done(); }
     })();
+  }
+
+  /* ── scroll hold ────────────────────────────────────────────── */
+  function holdScroll() {
+    var d = document.documentElement;
+    var sw = window.innerWidth - d.clientWidth;
+    if (sw > 0) d.style.paddingRight = sw + 'px';
+    d.classList.add('lock');
+  }
+  function releaseScroll() {
+    var d = document.documentElement;
+    d.classList.remove('lock');
+    d.style.paddingRight = '';
   }
 
   /* ── hero boot sequence (runs once on load) ─────────────────── */
@@ -53,13 +69,30 @@
     });
   }
 
-  /* ── section reveal: type the command, print the output ─────── */
-  function runSection(cmd) {
+  /* ── command queue: one section runs at a time ──────────────── */
+  var queue = [];
+  var running = false;
+  var watchdog = null;
+
+  function enqueue(cmd) {
+    queue.push(cmd);
+    if (!running) runNext();
+  }
+
+  function runNext() {
+    var cmd = queue.shift();
+    if (!cmd) { running = false; releaseScroll(); return; }
+    running = true;
+
     var section = cmd.closest('section');
     var c = cmd.querySelector('.c');
     cmd.classList.add('live');
 
-    var print = function () {
+    var settled = false;
+    var settle = function () {
+      if (settled) return;
+      settled = true;
+      if (watchdog) { clearTimeout(watchdog); watchdog = null; }
       setTimeout(function () {
         var box = section && section.querySelector('.term-out,.pkg-table,.pkg-grid,.res-note');
         if (box) box.classList.add('flash');
@@ -70,11 +103,23 @@
             el.classList.add('live');
           }, i * 110);
         });
+        setTimeout(function () {
+          releaseScroll();
+          runNext();
+        }, outs.length * 110 + 700);
       }, 300);
     };
 
-    if (c) { typeInto(c, c.getAttribute('data-cmd') || '', print); }
-    else { print(); }
+    /* safety: never hold the page for more than 9 s */
+    watchdog = setTimeout(function () {
+      settled = true;
+      releaseScroll();
+      runNext();
+    }, 9000);
+
+    holdScroll();
+    if (c) { typeInto(c, c.getAttribute('data-cmd') || '', settle); }
+    else { settle(); }
   }
 
   /* ── scroll wiring ──────────────────────────────────────────── */
@@ -97,15 +142,14 @@
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         io.unobserve(e.target);
-        if (e.target.classList.contains('cmdline')) { runSection(e.target); }
-        else { e.target.classList.add('live'); }
+        enqueue(e.target);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -24% 0px', threshold: 0 });
 
     cmds.forEach(function (t) { io.observe(t); });
     rvs.forEach(function (t) {
       var sec = t.closest('section');
-      /* sections with a command line are driven by runSection() */
+      /* sections with a command line are driven by runNext() */
       if (sec && sec.querySelector('.cmdline')) return;
       io.observe(t);
     });
