@@ -1,8 +1,9 @@
 /* Quanti Limited — Terminal theme JS
    Event-based motion only:
    - boot sequence types once, on load
-   - command lines type once, when they enter the viewport
-   - output blocks / cards fade in once, when they enter the viewport
+   - each section is "entered" as a command: the command types itself
+     when it scrolls into view, then its output cascades in like a
+     terminal printing lines
    - a scan beam follows the pointer
    No idle loops. Respects prefers-reduced-motion. */
 
@@ -13,13 +14,14 @@
   doc.classList.remove('no-js');
 
   /* ── typewriter ─────────────────────────────────────────────── */
-  function typeInto(el, text, speed, done) {
+  function typeInto(el, text, done) {
     if (reduced || !text) { el.textContent = text; if (done) done(); return; }
     var i = 0;
     el.textContent = '';
     (function tick() {
       el.textContent = text.slice(0, ++i);
-      if (i < text.length) { setTimeout(tick, speed); } else if (done) { done(); }
+      if (i < text.length) { setTimeout(tick, 16 + Math.random() * 28); }
+      else if (done) { done(); }
     })();
   }
 
@@ -51,32 +53,62 @@
     });
   }
 
-  /* ── scroll reveals: type commands, fade outputs ────────────── */
+  /* ── section reveal: type the command, print the output ─────── */
+  function runSection(cmd) {
+    var section = cmd.closest('section');
+    var c = cmd.querySelector('.c');
+    cmd.classList.add('live');
+
+    var print = function () {
+      setTimeout(function () {
+        var box = section && section.querySelector('.term-out,.pkg-table,.pkg-grid,.res-note');
+        if (box) box.classList.add('flash');
+        var outs = section ? section.querySelectorAll('.rv') : [];
+        Array.prototype.forEach.call(outs, function (el, i) {
+          setTimeout(function () {
+            el.style.transitionDelay = (i * 110) + 'ms';
+            el.classList.add('live');
+          }, i * 110);
+        });
+      }, 300);
+    };
+
+    if (c) { typeInto(c, c.getAttribute('data-cmd') || '', print); }
+    else { print(); }
+  }
+
+  /* ── scroll wiring ──────────────────────────────────────────── */
   function reveals() {
     var seen = 'IntersectionObserver' in window;
-    var targets = document.querySelectorAll('.rv, .cmdline');
+    var cmds = document.querySelectorAll('.cmdline');
+    var rvs = document.querySelectorAll('.rv');
+
     if (!seen || reduced) {
-      targets.forEach(function (t) { t.classList.add('live'); });
-      document.querySelectorAll('.cmdline .c').forEach(function (c) {
-        c.textContent = c.getAttribute('data-cmd') || c.textContent;
+      cmds.forEach(function (t) {
+        t.classList.add('live');
+        var c = t.querySelector('.c');
+        if (c) c.textContent = c.getAttribute('data-cmd') || c.textContent;
       });
+      rvs.forEach(function (t) { t.classList.add('live'); });
       return;
     }
+
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
-        var t = e.target;
-        io.unobserve(t);
-        if (t.classList.contains('cmdline')) {
-          var c = t.querySelector('.c');
-          if (c) typeInto(c, c.getAttribute('data-cmd') || '', 26);
-          t.classList.add('live');
-        } else {
-          t.classList.add('live');
-        }
+        io.unobserve(e.target);
+        if (e.target.classList.contains('cmdline')) { runSection(e.target); }
+        else { e.target.classList.add('live'); }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    targets.forEach(function (t) { io.observe(t); });
+
+    cmds.forEach(function (t) { io.observe(t); });
+    rvs.forEach(function (t) {
+      var sec = t.closest('section');
+      /* sections with a command line are driven by runSection() */
+      if (sec && sec.querySelector('.cmdline')) return;
+      io.observe(t);
+    });
   }
 
   /* ── pointer scan beam ──────────────────────────────────────── */
