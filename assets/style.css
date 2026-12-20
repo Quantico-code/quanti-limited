@@ -106,7 +106,7 @@ img{display:block;max-width:100%}
 .boot-body{padding:22px 18px 18px;min-height:300px}
 .ascii{
   color:var(--green);white-space:pre;overflow:hidden;line-height:1.05;
-  font-size:clamp(3.4px,1.35vw,10px);margin-bottom:14px;
+  font-size:clamp(5.5px,2.3vw,10px);margin-bottom:14px;
   text-shadow:0 0 12px rgba(62,240,138,.35);
 }
 .boot-lines{color:var(--dim);font-size:.82rem;line-height:1.85}
