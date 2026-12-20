@@ -84,6 +84,8 @@ html.lock{overflow:hidden}
 
 /* ── Command + output blocks ──────────────────────────────────── */
 .cmdline{color:var(--green);font-size:1rem;margin-bottom:22px;min-height:1.6em}
+.cmdline .c{opacity:0;transition:opacity .15s ease}
+.cmdline.live .c{opacity:1}
 .cmdline .p{color:var(--green)}
 .cmdline .c{color:#eafff2}
 .cmdline .caret{display:inline-block;width:9px;height:1.15em;background:var(--green);vertical-align:text-bottom;margin-left:2px;animation:blink 1s step-end infinite}
