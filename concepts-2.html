@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanti Limited — marble & metal concepts</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0}
+body{font-family:Inter,-apple-system,'SF Pro Display','Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+section{min-height:100vh;padding:90px 72px 70px;display:flex;flex-direction:column;position:relative}
+
+/* ── generated marble (no image files needed) ─────────────────── */
+:root{
+--marble-l:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.007 0.02' numOctaves='4' seed='8'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.7 0.7 0.7 0 -1.35'/></filter><rect width='900' height='900' fill='%23f3f1ed'/><rect width='900' height='900' filter='url(%23f)' opacity='0.5'/></svg>");
+--marble-d:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.007 0.02' numOctaves='4' seed='8'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.7 0.7 0.7 0 -1.35' result='a'/><feFlood flood-color='%23c9ccd4' result='c'/><feComposite in='c' in2='a' operator='in'/></filter><rect width='900' height='900' fill='%230d0d10'/><rect width='900' height='900' filter='url(%23f)' opacity='0.45'/></svg>");
+}
+
+/* ── metallic chrome type ─────────────────────────────────────── */
+.chrome{
+  background:linear-gradient(175deg,#ffffff 0%,#c9ccd2 20%,#ffffff 36%,#82868e 52%,#e9ebee 60%,#5c6068 78%,#b4b8bf 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.chrome.on-dark{
+  background:linear-gradient(175deg,#ffffff 0%,#aeb2ba 22%,#ffffff 38%,#767b84 54%,#f2f3f5 62%,#6a6f78 80%,#d6d9de 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 10px rgba(255,255,255,.12));
+}
+.chrome.ink{background:linear-gradient(175deg,#4a4d55 0%,#191b1f 30%,#565a63 50%,#0f1114 70%,#3d4048 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ── shared bits ──────────────────────────────────────────────── */
+.lbl{display:inline-block;align-self:flex-start;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:7px 14px;border-radius:999px;margin-bottom:26px}
+.eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;opacity:.55}
+h1{font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:1.05;letter-spacing:-.035em;font-weight:700;margin:14px 0 18px;max-width:16ch}
+.lede{font-size:1.05rem;line-height:1.6;max-width:52ch;opacity:.72}
+.btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:10px;font-size:.92rem;font-weight:600;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:auto;padding-top:56px}
+.prod{padding:22px;border-radius:16px;transition:transform .25s,box-shadow .25s,background .25s,border-color .25s}
+.prod:hover{transform:translateY(-5px)}
+.prod img{width:46px;height:46px;border-radius:11px;margin-bottom:14px}
+.prod b{display:block;font-size:1rem;margin-bottom:5px;font-weight:650}
+.prod span{font-size:.84rem;line-height:1.45;opacity:.65;display:block}
+.kw{margin-top:34px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;opacity:.4}
+@media(max-width:900px){section{padding:60px 24px}.row{grid-template-columns:repeat(2,1fr);gap:14px}}
+
+/* ── 06 · MARBLE ATELIER — light marble, ink & chrome ─────────── */
+.k6{background:#f3f1ed var(--marble-l);color:#17171a}
+.k6 .lbl{background:rgba(23,23,26,.06);color:#17171a;border:1px solid rgba(23,23,26,.14)}
+.k6 .lede{color:#43444a;opacity:1}
+.k6 .btns .btn.p{background:#17171a;color:#fff;border-radius:999px}
+.k6 .btns .btn.p:hover{box-shadow:0 14px 30px -14px rgba(23,23,26,.5)}
+.k6 .btns .btn.g{border:1px solid rgba(23,23,26,.25);color:#17171a;border-radius:999px}
+.k6 .row{border-top:1px solid rgba(23,23,26,.16);padding-top:30px;gap:0}
+.k6 .prod{border-radius:0;border-left:1px solid rgba(23,23,26,.14);padding:8px 26px}
+.k6 .prod:hover{background:rgba(255,255,255,.55)}
+.k6 .prod:first-child{border-left:0;padding-left:0}
+
+/* ── 07 · INK & CHROME — black, silver type, marble panel ─────── */
+.k7{background:#0a0a0c;color:#eceef1}
+.k7::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 380px at 82% -6%,rgba(255,255,255,.09),transparent 60%);pointer-events:none}
+.k7{overflow:hidden}
+.k7 .lbl{background:rgba(255,255,255,.06);color:#d6d9de;border:1px solid rgba(255,255,255,.14)}
+.k7 .lede{color:#a3a8b1;opacity:1}
+.k7 .btns .btn.p{background:linear-gradient(180deg,#f5f6f8,#c9ccd3);color:#0a0a0c;border-radius:999px}
+.k7 .btns .btn.p:hover{box-shadow:0 14px 34px -12px rgba(255,255,255,.35)}
+.k7 .btns .btn.g{border:1px solid rgba(255,255,255,.18);color:#eceef1;border-radius:999px}
+.k7 .panel{margin-top:auto;padding-top:50px}
+.k7 .row{background:#f3f1ed var(--marble-l);color:#17171a;border-radius:22px;padding:14px;gap:0;border-top:0}
+.k7 .prod{border-radius:14px;border-left:1px solid rgba(23,23,26,.14);padding:12px 24px}
+.k7 .prod:hover{background:rgba(255,255,255,.6)}
+.k7 .prod:first-child{border-left:0}
+.k7 .prod img{background:rgba(255,255,255,.5)}
+
+/* ── 08 · MARBLE SPLIT — half stone, half ink ─────────────────── */
+.k8{padding:0;display:grid;grid-template-columns:1.15fr .85fr;min-height:100vh}
+.k8 .half{padding:90px 64px 60px;display:flex;flex-direction:column}
+.k8 .stone{background:#f3f1ed var(--marble-l);color:#17171a}
+.k8 .stone .lbl{background:rgba(23,23,26,.06);border:1px solid rgba(23,23,26,.14)}
+.k8 .ink{background:#0a0a0c var(--marble-d);color:#eceef1}
+.k8 .ink .lbl{background:rgba(255,255,255,.06);color:#d6d9de;border:1px solid rgba(255,255,255,.14)}
+.k8 h1{font-size:clamp(2.2rem,3.9vw,3.4rem)}
+.k8 .lede{color:inherit;opacity:.72}
+.k8 .btns .btn.p{background:#17171a;color:#fff;border-radius:999px}
+.k8 .btns .btn.g{border:1px solid rgba(255,255,255,.2);color:#eceef1;border-radius:999px}
+.k8 .facts{margin-top:auto;font-size:.85rem;line-height:2;color:inherit}
+.k8 .facts b{opacity:.5;font-weight:600;margin-right:10px;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em}
+.k8 .strip{grid-column:1/-1;background:#fff;border-top:1px solid #e6e4df;padding:40px 64px 56px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.k8 .strip .prod{padding:10px 22px;border-radius:0;border-left:1px solid #e6e4df}
+.k8 .strip .prod:hover{background:#f6f5f2;transform:none}
+.k8 .strip .prod:first-child{border-left:0}
+.k8 .kw{grid-column:1/-1;background:#fff;padding:0 64px 60px;margin-top:0}
+@media(max-width:900px){.k8{grid-template-columns:1fr}.k8 .strip{grid-template-columns:repeat(2,1fr);padding:24px}}
+
+/* ── 09 · GALLERY WHITE — minimal, one dark-marble panel ──────── */
+.k9{background:#fff;color:#121317}
+.k9 .lbl{background:rgba(18,19,23,.05);color:#121317;border:1px solid rgba(18,19,23,.12)}
+.k9 h1{font-weight:750}
+.k9 .lede{color:#5b5e66;opacity:1}
+.k9 .btns .btn.p{background:#121317;color:#fff;border-radius:12px}
+.k9 .btns .btn.g{border:1px solid #dcdde1;color:#121317;border-radius:12px}
+.k9 .quote{margin-top:auto;background:#101014 var(--marble-d);border-radius:24px;padding:54px 56px;color:#f2f3f5;box-shadow:0 30px 60px -34px rgba(10,12,20,.55)}
+.k9 .quote p{font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.35;font-weight:600;max-width:30ch}
+.k9 .quote .chrome.on-dark{display:inline}
+.k9 .quote small{display:block;margin-top:18px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.k9 .row{padding-top:40px;border-top:0}
+.k9 .prod{background:#fafafa;border:1px solid #ecedef}
+.k9 .prod:hover{background:#fff;border-color:#dcdde1;box-shadow:0 18px 40px -26px rgba(12,14,20,.25)}
+
+/* ── 10 · OBSIDIAN — dark marble, silver everything ───────────── */
+.k10{background:#0c0c0f var(--marble-d);color:#eceef1}
+.k10 .lbl{background:rgba(255,255,255,.07);color:#e2e4e9;border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.k10 .lede{color:#a8adb6;opacity:1}
+.k10 .btns .btn.p{background:linear-gradient(180deg,#f2f3f5,#c3c6cd);color:#0c0c0f}
+.k10 .btns .btn.p:hover{box-shadow:0 16px 36px -14px rgba(255,255,255,.3)}
+.k10 .btns .btn.g{border:1px solid rgba(255,255,255,.22);color:#eceef1}
+.k10 .row{border-top:1px solid rgba(255,255,255,.14);padding-top:30px;gap:0}
+.k10 .prod{border-radius:0;border-left:1px solid rgba(255,255,255,.12);padding:8px 26px}
+.k10 .prod:hover{background:rgba(255,255,255,.06)}
+.k10 .prod:first-child{border-left:0;padding-left:0}
+.k10 .prod img{background:rgba(255,255,255,.08);padding:5px;border-radius:12px}
+.k10 .prod b{color:#fff}
+</style>
+</head>
+<body>
+
+<!-- 06 · MARBLE ATELIER -->
+<section class="k6">
+  <span class="lbl">06 · Marble Atelier</span>
+  <span class="eyebrow">Quanti Limited</span>
+  <h1>Software, cut from<br>one block. <span class="chrome">Quanti.</span></h1>
+  <p class="lede">Nine products and two open-weights models, carved by one person and shipped in public. Everything below is live today.</p>
+  <div class="btns">
+    <a class="btn p" href="software.html">See the software</a>
+    <a class="btn g" href="index.html">About the company</a>
+  </div>
+  <div class="row">
+    <div class="prod"><img src="assets/logos/crystal.png" alt=""><b>Crystal</b><span>Mobile IDE. 51 languages, AI agent.</span></div>
+    <div class="prod"><img src="assets/logos/pagevo.png" alt=""><b>PageVo</b><span>Web studio. Twelve free designs.</span></div>
+    <div class="prod"><img src="assets/logos/explication.svg" alt=""><b>Explication</b><span>Free GCSE English Literature coach.</span></div>
+    <div class="prod"><img src="assets/logos/orbit.png" alt=""><b>Orbit</b><span>Linux GPU machines in one tab.</span></div>
+  </div>
+  <p class="kw">Light marble · ink text · chrome accent word · hairlines</p>
+</section>
+
+<!-- 07 · INK & CHROME -->
+<section class="k7">
+  <span class="lbl">07 · Ink &amp; Chrome</span>
+  <span class="eyebrow">Quanti Limited</span>
+  <h1><span class="chrome on-dark">Quanti Limited</span><br>builds what ships.</h1>
+  <p class="lede">The parent company behind Quanti AI. Nine live products, two open-weights models, one person — nothing on this page is a promise.</p>
+  <div class="btns">
+    <a class="btn p" href="software.html">Explore the products</a>
+    <a class="btn g" href="index.html">Read the story</a>
+  </div>
+  <div class="panel">
+    <div class="row">
+      <div class="prod"><img src="assets/logos/crystal.png" alt=""><b>Crystal</b><span>Mobile IDE with a built-in AI agent.</span></div>
+      <div class="prod"><img src="assets/logos/pagevo.png" alt=""><b>PageVo</b><span>Web studio for small teams.</span></div>
+      <div class="prod"><img src="assets/logos/chalk.png" alt=""><b>Chalk</b><span>Flashcards that mark your answers.</span></div>
+      <div class="prod"><img src="assets/logos/orbit.png" alt=""><b>Orbit</b><span>Your GPU machines in one tab.</span></div>
+    </div>
+  </div>
+  <p class="kw">Ink black · full chrome headline · products on a marble panel</p>
+</section>
+
+<!-- 08 · MARBLE SPLIT -->
+<section class="k8">
+  <div class="half stone">
+    <span class="lbl">08 · Marble Split</span>
+    <span class="eyebrow">Quanti Limited — Guildford, UK</span>
+    <h1>Stone solid.<br><span class="chrome ink">Never</span> vapourware.</h1>
+    <p class="lede">Every product on this site compiles, runs and ships today. One person, in public, since day one.</p>
+    <div class="btns">
+      <a class="btn p" href="software.html">View the manifest</a>
+    </div>
+    <div class="facts">
+      <div><b>Products</b> nine, all live</div>
+      <div><b>Models</b> eleven on Hugging Face</div>
+      <div><b>Repos</b> fifty-plus on GitHub</div>
+    </div>
+  </div>
+  <div class="half ink">
+    <span class="eyebrow" style="opacity:.8">The rule</span>
+    <h1 style="margin-top:20px">If it isn't live,<br>it isn't listed.</h1>
+    <p class="lede">No waitlists. No coming soon. The models are downloadable, the tools are free, the launches are up.</p>
+    <div class="btns">
+      <a class="btn g" href="https://huggingface.co/quantilimited">Hugging Face ↗</a>
+      <a class="btn g" href="https://github.com/Quantico-code">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="prod"><img src="assets/logos/crystal.png" alt=""><b>Crystal</b><span>Mobile IDE · iPhone</span></div>
+    <div class="prod"><img src="assets/logos/pagevo.png" alt=""><b>PageVo</b><span>Web studio · £75 builds</span></div>
+    <div class="prod"><img src="assets/logos/quanti-tools.png" alt=""><b>Quanti Tools</b><span>30 Mac tools</span></div>
+    <div class="prod"><img src="assets/logos/overlap.png" alt=""><b>Overlap</b><span>Time-zone planner</span></div>
+  </div>
+  <p class="kw">Marble left · ink right · chrome accent · product strip</p>
+</section>
+
+<!-- 09 · GALLERY WHITE -->
+<section class="k9">
+  <span class="lbl">09 · Gallery White</span>
+  <span class="eyebrow">Quanti Limited</span>
+  <h1>Clean walls.<br><span class="chrome ink">Real</span> products.</h1>
+  <p class="lede">A quiet, gallery-light page for a company that ships. One dark-marble panel carries the mission; everything else stays white and airy.</p>
+  <div class="btns">
+    <a class="btn p" href="software.html">Browse the work</a>
+    <a class="btn g" href="index.html">About</a>
+  </div>
+  <div class="quote">
+    <p><span class="chrome on-dark">Nine products.</span> Two models. One engineer. All of it open, all of it live.</p>
+    <small>Quanti Limited · Est. Guildford, United Kingdom</small>
+  </div>
+  <div class="row">
+    <div class="prod"><img src="assets/logos/crystal.png" alt=""><b>Crystal</b><span>Mobile IDE, 51 languages.</span></div>
+    <div class="prod"><img src="assets/logos/pagevo.png" alt=""><b>PageVo</b><span>12 free designs, £75 builds.</span></div>
+    <div class="prod"><img src="assets/logos/overlap.png" alt=""><b>Overlap</b><span>Time zones on one screen.</span></div>
+    <div class="prod"><img src="assets/logos/quanti.png" alt=""><b>Rune 2</b><span>35B open-weights model.</span></div>
+  </div>
+  <p class="kw">Pure white · generous air · dark-marble mission panel · chrome word</p>
+</section>
+
+<!-- 10 · OBSIDIAN -->
+<section class="k10">
+  <span class="lbl">10 · Obsidian</span>
+  <span class="eyebrow">Quanti Limited</span>
+  <h1><span class="chrome on-dark">Black stone.</span><br>Silver standard.</h1>
+  <p class="lede">Dark marble from edge to edge, chrome type, silver hairlines. The most premium of the five — still completely clean.</p>
+  <div class="btns">
+    <a class="btn p" href="software.html">Open the collection</a>
+    <a class="btn g" href="index.html">About the company</a>
+  </div>
+  <div class="row">
+    <div class="prod"><img src="assets/logos/explication.svg" alt=""><b>Explication</b><span>GCSE English Literature coach.</span></div>
+    <div class="prod"><img src="assets/logos/chalk.png" alt=""><b>Chalk</b><span>Flashcards that mark answers.</span></div>
+    <div class="prod"><img src="assets/logos/quanti-tools.png" alt=""><b>Quanti Tools</b><span>Thirty one-file Mac tools.</span></div>
+    <div class="prod"><img src="assets/logos/quanti.png" alt=""><b>Rune 2</b><span>Open-weights coding model.</span></div>
+  </div>
+  <p class="kw">Dark marble full-bleed · chrome headlines · silver hairline columns</p>
+</section>
+
+</body>
+</html>
